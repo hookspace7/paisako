@@ -337,10 +337,10 @@ export default function LightweightChart({
           indicatorSeriesRef.current = [];
         }
 
-        const layoutBg = isLight ? "#ffffff" : "#101C17";
-        const text = isLight ? "#334155" : "#adc2b4";
-        const grid = isLight ? "#f0f3f4" : "#23352b";
-        const border = isLight ? "#cbd5e1" : "#34483d";
+        const layoutBg = isLight ? "#ffffff" : "#10172A";
+        const text = isLight ? "#334155" : "#8B97B0";
+        const grid = isLight ? "#f0f3f4" : "#172038";
+        const border = isLight ? "#cbd5e1" : "#1F2A44";
 
         const chart = createChart(container, {
           layout: {
@@ -376,12 +376,12 @@ export default function LightweightChart({
         let mainSeries: ISeriesApi<"Candlestick"> | ISeriesApi<"Line"> | ISeriesApi<"Area">;
         if (chartType === "candlestick") {
           mainSeries = chart.addCandlestickSeries({
-            upColor: isLight ? "#2F7BF5" : "#7CC4FF",
-            downColor: "#e0526c",
-            borderUpColor: isLight ? "#2F7BF5" : "#7CC4FF",
-            borderDownColor: "#e0526c",
-            wickUpColor: isLight ? "#2F7BF5" : "#7CC4FF",
-            wickDownColor: "#e0526c",
+            upColor: isLight ? "#2F7BF5" : "#1FC28B",
+            downColor: isLight ? "#e0526c" : "#F2495C",
+            borderUpColor: isLight ? "#2F7BF5" : "#1FC28B",
+            borderDownColor: isLight ? "#e0526c" : "#F2495C",
+            wickUpColor: isLight ? "#2F7BF5" : "#1FC28B",
+            wickDownColor: isLight ? "#e0526c" : "#F2495C",
           });
           const chartData: CandlestickData[] = data.map((c, i) => ({
             time: times[i],

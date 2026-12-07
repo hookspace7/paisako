@@ -124,9 +124,52 @@ def tickers_for(symbols: list[str]) -> dict[str, Any]:
                 "close": close,
             },
             "volume": _to_float(ticker.get("volume")),
+            "spot_price": _to_float(ticker.get("spot_price")),
+            "change_24h": _to_float(ticker.get("ltp_change_24h")),
+            "turnover_usd": _to_float(ticker.get("turnover_usd")),
+            "open_interest_usd": _to_float(ticker.get("oi_value_usd")),
+            "funding_rate": _to_float(ticker.get("funding_rate")),
             "raw": ticker,
         }
     return quotes
+
+
+def order_book(symbol: str, depth: int = 12) -> dict[str, Any]:
+    """Public level-2 book and recent trades for one Delta India contract."""
+    raw = symbol.split(":")[-1].upper()
+    if not raw or not all(char.isalnum() or char in "-_" for char in raw):
+        raise ValueError("Invalid Delta product symbol.")
+    book = _get(f"/v2/l2orderbook/{raw}", params={"depth": max(1, min(depth, 50))})
+
+    def levels(rows: Any) -> list[dict[str, float]]:
+        out, total = [], 0.0
+        for row in rows or []:
+            size = _to_float(row.get("size"))
+            total += size
+            out.append({"price": _to_float(row.get("price")), "size": size, "total": total})
+        return out
+
+    try:
+        trades_raw = _get(f"/v2/trades/{raw}")
+    except Exception:
+        trades_raw = []
+    rows = trades_raw if isinstance(trades_raw, list) else (trades_raw or {}).get("trades", [])
+    trades = [
+        {
+            "price": _to_float(trade.get("price")),
+            "size": _to_float(trade.get("size")),
+            "side": "BUY" if trade.get("buyer_role") == "taker" else "SELL",
+            "time": int(_to_float(trade.get("timestamp")) / 1000),
+        }
+        for trade in rows[:30]
+    ]
+    return {
+        "symbol": raw,
+        "bids": levels(book.get("buy")),
+        "asks": levels(book.get("sell")),
+        "trades": trades,
+        "updated_at": int(_to_float(book.get("last_updated_at")) / 1000) or None,
+    }
 
 
 def candles(symbol: str, interval: str = "60minute", days: int = 30) -> list[dict[str, Any]]:

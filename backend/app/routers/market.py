@@ -53,6 +53,18 @@ def crypto_tickers(symbols: Optional[str] = Query(default=None)):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@router.get("/crypto/book/{symbol}")
+def crypto_order_book(symbol: str, depth: int = Query(default=12, ge=1, le=50)):
+    from app.services.delta_market import order_book
+
+    try:
+        return order_book(symbol, depth)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="Delta order book is unavailable.") from exc
+
+
 @router.get("/crypto/order-ticket/{symbol}")
 def crypto_order_ticket(symbol: str, broker: BrokerClient = Depends(get_broker)):
     """Read product rules and quotes from the linked Delta environment."""

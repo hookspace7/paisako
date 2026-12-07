@@ -326,5 +326,18 @@ export interface DeltaOrderTicket {
   ask: number | null
 }
 
+export interface BookLevel { price: number; size: number; total: number }
+export interface BookTrade { price: number; size: number; side: "BUY" | "SELL"; time: number }
+export interface OrderBook {
+  symbol: string
+  bids: BookLevel[]
+  asks: BookLevel[]
+  trades: BookTrade[]
+  updated_at: number | null
+}
+
+export const getCryptoOrderBook = async (symbol: string, depth = 12) =>
+  (await apiClient.get<OrderBook>(`/api/market/crypto/book/${encodeURIComponent(symbol)}`, { params: { depth } })).data
+
 export const getDeltaOrderTicket = async (symbol: string) =>
   (await apiClient.get<DeltaOrderTicket>(`/api/market/crypto/order-ticket/${encodeURIComponent(symbol)}`)).data

@@ -1,5 +1,5 @@
 .trade-chart { --tc-bg: #fff; --tc-text: #20282d; --tc-muted: #657179; --tc-border: #e4e8eb; --tc-subtle: #f6f8f9; color: var(--tc-text); background: var(--tc-bg); min-width: 0; letter-spacing: 0; }
-.trade-chart-dark { --tc-bg: var(--brand-charcoal); --tc-text: var(--brand-off-white); --tc-muted: #adc2b4; --tc-border: #34483d; --tc-subtle: #1b2d24; }
+.trade-chart-dark { --tc-bg: #10172A; --tc-text: #E7ECF5; --tc-muted: #8B97B0; --tc-border: #1F2A44; --tc-subtle: #161F37; }
 .tc-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 12px; }
 .tc-symbol { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 650; }
 .tc-symbol span, .tc-feed, .tc-updated { font-size: 11px; font-weight: 400; color: var(--tc-muted); }
@@ -63,8 +63,10 @@
 @media (max-width: 900px) { .tc-checks { grid-template-columns: repeat(3,minmax(0,1fr)); } .tc-check { border-bottom: 1px solid var(--tc-border); } }
 @media (max-width: 540px) { .tc-heading { padding-inline: 6px; } .tc-updated { display: none; } .tc-toolbar { padding-inline: 6px; } .tc-chart-tools { width: 100%; justify-content: space-between; } .tc-checks { grid-template-columns: repeat(2,minmax(0,1fr)); } .tc-check:last-child { grid-column: 1 / -1; } .tc-detail-content { grid-template-columns: 1fr; } .tc-price { font-size: 22px; } .tc-verdict { align-items: flex-start; padding-inline: 6px; } }
 
-.trade-chart-dark .tc-intervals button[aria-pressed=true] { background: var(--brand-lime); color: var(--brand-charcoal); }
-.trade-chart-dark .tc-overlays input { accent-color: var(--brand-lime); }
-.trade-chart-dark :is(.tc-buy, .tc-positive, .tc-pass) { color: var(--brand-lime); }
-.trade-chart-dark :is(.tc-sell, .tc-negative) { color: #f2a3ae; }
+.trade-chart-dark .tc-intervals button[aria-pressed=true] { background: rgba(47, 123, 245, 0.18); color: #7FB0FF; }
+.trade-chart-dark .tc-overlays input { accent-color: #2F7BF5; }
+.trade-chart-dark :is(.tc-buy, .tc-positive, .tc-pass) { color: #1FC28B; }
+.trade-chart-dark :is(.tc-sell, .tc-negative) { color: #F2495C; }
+.trade-chart-dark .tc-type select { color: var(--tc-text); }
+.trade-chart-dark .tc-error { background: rgba(242, 73, 92, 0.1); color: #FF9AA6; }
 .trade-chart-dark .tc-wait > svg { color: var(--brand-gold); }

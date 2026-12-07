@@ -33,8 +33,8 @@ export default function Layout() {
   };
 
   return (
-    <div className={`min-h-screen ${terminal ? "bg-[var(--brand-charcoal)]" : ""} text-ink`}>
-      <div className="flex gap-6 p-0 lg:p-5">
+    <div className={`min-h-screen ${terminal ? "bg-term-bg" : ""} text-ink`}>
+      <div className={`flex gap-6 ${terminal ? "p-0" : "p-0 lg:p-5"}`}>
         {!terminal && (
           <aside className="sticky top-5 z-30 hidden h-[calc(100vh-40px)] w-60 shrink-0 flex-col overflow-y-auto rounded-[28px] border border-white bg-white/85 p-4 shadow-card ring-1 ring-line/50 backdrop-blur-xl lg:flex">
             <Link to={isAuthenticated ? homeForRole(role) : "/discover"} className="mb-5 ml-1">
@@ -95,19 +95,28 @@ export default function Layout() {
             {copyMode && <FollowerNotificationBell />}
           </div>
 
-          <nav aria-label="Main" className={`flex gap-1.5 overflow-x-auto px-4 py-2 ${terminal ? "border-b border-white/10" : "border-b border-line/70 bg-panel lg:hidden"}`}>
-            {terminal && <Link to="/dashboard" className="mr-2 shrink-0 self-center"><BrandLogo size="sm" tone="light" /></Link>}
+          <nav aria-label="Main" className={`flex items-center gap-1.5 overflow-x-auto px-4 ${terminal ? "h-[52px] border-b border-term-line bg-term-panel" : "border-b border-line/70 bg-panel py-2 lg:hidden"}`}>
+            {terminal && <Link to="/dashboard" className="mr-4 shrink-0"><BrandLogo size="sm" tone="light" /></Link>}
             {navItems.map((item) => {
               const isActive = item === active;
               return (
                 <Link key={item.to} to={item.to} aria-current={isActive ? "page" : undefined}
                   className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium ${
-                    isActive ? "bg-brand text-white" : terminal ? "text-white/70 hover:bg-white/10" : "bg-canvas text-ink-muted"
+                    terminal ? isActive ? "bg-brand/15 text-[#7FB0FF]" : "text-term-muted hover:bg-term-hover hover:text-term-text" : isActive ? "bg-brand text-white" : "bg-canvas text-ink-muted"
                   }`}>
                   {item.label}
                 </Link>
               );
             })}
+            {terminal && (
+              <div className="ml-auto flex shrink-0 items-center gap-2 pl-4">
+                <span className="hidden text-xs text-term-muted md:inline">{user?.user_name}</span>
+                <button type="button" onClick={handleLogout} aria-label="Sign out" title="Sign out"
+                  className="grid h-8 w-8 place-items-center rounded-lg text-term-muted hover:bg-term-hover hover:text-term-text">
+                  <LogOut size={16} />
+                </button>
+              </div>
+            )}
           </nav>
 
           {!terminal && (

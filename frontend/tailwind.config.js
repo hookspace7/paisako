@@ -28,6 +28,18 @@ export default {
           dim: "#1C62D8",
           glow: "rgba(47, 123, 245, 0.2)",
         },
+        term: {
+          bg: "#0A0F1C",
+          panel: "#10172A",
+          raised: "#161F37",
+          hover: "#1B2541",
+          line: "#1F2A44",
+          text: "#E7ECF5",
+          muted: "#8B97B0",
+          subtle: "#5E6A85",
+          buy: "#1FC28B",
+          sell: "#F2495C",
+        },
         surface: {
           50: "#f8fafc",
           100: "#f1f5f9",
